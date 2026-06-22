@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Untuk Gemush ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#ffffff,#dceeff);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+}
+
+.container{
+    width:90%;
+    max-width:600px;
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,.1);
+    z-index:2;
+}
+
+h1{
+    color:#2b5fb8;
+    margin-bottom:20px;
+}
+
+.typing{
+    font-size:18px;
+    color:#444;
+    min-height:120px;
+    line-height:1.7;
+}
+
+.btn{
+    margin-top:20px;
+    padding:12px 25px;
+    border:none;
+    border-radius:50px;
+    cursor:pointer;
+    font-size:16px;
+    transition:.3s;
+}
+
+.btn-open{
+    background:#2b5fb8;
+    color:white;
+}
+
+.btn-open:hover{
+    transform:scale(1.05);
+}
+
+.result{
+    display:none;
+    margin-top:20px;
+}
+
+.btn-yes{
+    background:#28a745;
+    color:white;
+    margin:10px;
+}
+
+.btn-wa{
+    background:#25D366;
+    color:white;
+    margin:10px;
+}
+
+.heart{
+    position:absolute;
+    color:red;
+    animation:fall linear infinite;
+}
+
+@keyframes fall{
+    from{
+        transform:translateY(-100px);
+        opacity:1;
+    }
+    to{
+        transform:translateY(100vh);
+        opacity:0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>❤️ Untuk Gemush ❤️</h1>
+
+<div id="typing" class="typing"></div>
+
+<button class="btn btn-open" onclick="showResult()">
+Buka Pesan
+</button>
+
+<div class="result" id="result">
+
+<h2 style="color:#2b5fb8;">
+Musmus sayang n cinta banget sama adek ❤️
+</h2>
+
+<p style="margin-top:15px;">
+Adek ingetkan hari ini hari apa?
+Iya, hari ini dimana tepat setahun kita pertama kali kenal sayang.
+Maafin musmus ya selama ini belum bisa jadi apa yang adek harapkan,
+maafin juga kalau selama ini musmus banyak salah dan bikin adek sedih.
+Tapi musmus mau bilang kalau perasaan musmus ke adek itu tulus bangettt,
+
+
+Adek mau nda jadi pacarnya musmus?
+hehe malunyoooo
+maaf ya bikin adek nunggu lama
+🥰
+</p>
+
+<button class="btn btn-yes" onclick="acceptLove()">
+💖 Aku Mau
+</button>
+
+<br>
+
+</button>
+</a>
+
+</div>
+
+</div>
+
+<script>
+
+// Efek ketik
+const text = `
+Hai Gemush...
+
+Musmus mau bilang sesuatu.
+
+Mungkin musmus bukan orang yang sempurna,
+tapi musmus selalu berusaha buat jadi yang terbaik buat adek kedepannya.
+
+Kok jadi malu gitu yee hahaha...
+`;
+
+let i = 0;
+
+function typingEffect(){
+    if(i < text.length){
+        document.getElementById("typing").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typingEffect, 45);
+    }
+}
+
+typingEffect();
+
+function showResult(){
+    document.getElementById("result").style.display="block";
+}
+
+function acceptLove(){
+
+    const pesan =
+`Hai musmus❤️
+
+Adek sudah liat website yang musmus buat tadi.
+
+Jawaban adek adalah:
+Adek mauuu😊💖`;
+
+    const nomor = "6281274016371";
+
+    window.open(
+      `https://wa.me/${nomor}?text=${encodeURIComponent(pesan)}`,
+      "_blank"
+    );
+}
+
+
+
+// Hati jatuh
+function createHeart(){
+    const heart=document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML="❤️";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(Math.random()*20+15)+"px";
+    heart.style.animationDuration=(Math.random()*5+5)+"s";
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },10000);
+}
+
+setInterval(createHeart,400);
+
+</script>
+
+</body>
+</html>
